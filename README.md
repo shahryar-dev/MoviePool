@@ -1,50 +1,66 @@
-# Welcome to your Expo app 👋
+# 🎬 MoviePool
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**MoviePool** is a sleek, high-performance movie explorer built with **React Native** and **Expo**. It allows users to search for their favorite films, watch trailers, find where to stream them, and save them to a personal "Pool" (Watchlist).
 
-## Get started
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. Start the app
+* **Global Search:** Search through millions of movies and TV shows powered by the OMDb API.
+* **Deep Movie Details:** View plot summaries, cast, and runtime.
+* **Integrated Ratings:** Real-time ratings from **IMDb**, **Rotten Tomatoes**, and **Metacritic**.
+* **Trailer Integration:** Watch official trailers directly on YouTube via the TMDB API.
+* **Streaming Discovery:** Find out if a movie is on **Netflix**, **Disney+**, or **Prime Video** using the Watchmode API.
+* **The Pool (Watchlist):** Save your must-watch movies locally using `AsyncStorage`.
+* **Premium UI:** Dark mode interface with safe-area handling for modern notches and hole-punch displays.
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Tech Stack
 
-In the output, you'll find options to open the app in a
+* **Framework:** React Native (Expo)
+* **Icons:** Lucide-react-native
+* **Storage:** @react-native-async-storage/async-storage
+* **Navigation:** React Navigation (Stack & Tabs)
+* **APIs:** OMDb (Search), TMDB (Trailers), Watchmode (Streaming)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🛠 Installation & Setup
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/shahryar0301/movie-pool.git](https://github.com/shahryar0301/movie-pool.git)
+    cd MoviePool
+    ```
 
-## Get a fresh project
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-When you're ready, run:
+3.  **Set up API Keys:**
+    Open `src/services/api.js` and insert your keys:
+    * `OMDB_KEY`
+    * `TMDB_KEY`
+    * `WATCHMODE_KEY`
 
+4.  **Run the project:**
+    ```bash
+    npx expo start
+    ```
+
+## 📦 Building the APK
+
+To generate a standalone Android APK:
 ```bash
-npm run reset-project
-```
+eas build -p android --profile preview
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
-## Learn more
+## 📱 App Gallery
 
-To learn more about developing your project with Expo, look at the following resources:
+| Home & Search | Movie Details | My Pool |
+| :---: | :---: | :---: |
+| <img src="screenshots/home_search.JPG" width="250" /> | <img src="screenshots/moviedetailscreen.JPG" width="250" /> | <img src="screenshots/mypoolscreen.JPG" width="250" /> |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🛠 Technical Challenges & Solutions
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+* **Android Notch Handling:** Solved the "Status Bar Bleed" by implementing `StatusBar.currentHeight` offsets to ensure navigation icons never overlap with the system clock.
+* **Aspect Ratio Optimization:** Fixed "squashed" movie posters by enforcing a strict `2:3` aspect ratio and using `resizeMode: cover` to maintain visual integrity across different screen sizes.
+* **State Synchronization:** Used `useFocusEffect` to ensure the "Pool" (Watchlist) updates in real-time when navigating back from the details screen.
