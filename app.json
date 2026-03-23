@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "MoviePool",
-    "slug": "movie-pool",
+    "slug": "MoviePool",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,7 +9,7 @@
     "splash": {
       "image": "./assets/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#000000"
+      "backgroundColor": "#0F172A"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -21,19 +21,23 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
-        "backgroundColor": "#000000"
+        "backgroundColor": "#0F172A"
       },
       "package": "com.shahryar.moviepool",
       "permissions": [
         "INTERNET"
-      ]
+      ],
+      "statusBar": {
+        "translucent": true,
+        "barStyle": "light-content"
+      }
     },
     "web": {
-      "favicon": "./assets/icon.png"
+      "favicon": "./assets/favicon.png"
     },
     "extra": {
       "eas": {
-        "projectId": "5199181a-7344-43ea-916b-27f1e4740b91"
+        "projectId": "YOUR_PROJECT_ID_HERE"
       }
     }
   }

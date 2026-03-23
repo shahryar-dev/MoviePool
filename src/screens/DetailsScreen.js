@@ -1,4 +1,4 @@
-import { ArrowLeft, Bookmark, Clapperboard, ExternalLink, Play, Tv } from 'lucide-react-native';
+import { ArrowLeft, Bookmark, Clapperboard, ExternalLink, Play, Tv, Users } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator, Dimensions,
@@ -23,7 +23,7 @@ const DetailsScreen = ({ route, navigation }) => {
   const { movieId } = route.params;
   const insets = useSafeAreaInsets();
   
-  
+  // FIX: Force a manual offset for Android Notch/Punch-hole cameras
   const topPadding = Platform.OS === 'android' ? StatusBar.currentHeight + 10 : insets.top + 10;
 
   const [movie, setMovie] = useState(null);
@@ -111,7 +111,6 @@ const DetailsScreen = ({ route, navigation }) => {
             })}
           </ScrollView>
 
-          {/* Trailer */}
           {trailerKey && (
             <TouchableOpacity 
               style={styles.trailerBtn} 
@@ -121,6 +120,10 @@ const DetailsScreen = ({ route, navigation }) => {
               <Text style={styles.trailerText}>Watch Trailer</Text>
             </TouchableOpacity>
           )}
+
+          {/* RESTORED: Cast Section */}
+          <Text style={styles.sectionTitle}><Users size={18} color={Colors.accent} /> Cast</Text>
+          <Text style={styles.plot}>{movie.Actors}</Text>
 
           {/* Streaming Sources */}
           {sources.length > 0 && (
@@ -158,8 +161,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20 
   },
   iconCircle: { backgroundColor: 'rgba(0,0,0,0.5)', padding: 12, borderRadius: 16 },
-
-  
   imageContainer: { width: width, aspectRatio: 2/3, backgroundColor: '#000' },
   banner: { width: '100%', height: '100%' },
   topShadow: { 
@@ -169,7 +170,6 @@ const styles = StyleSheet.create({
     height: 120, 
     backgroundColor: 'rgba(0,0,0,0.4)' 
   },
-
   contentCard: { 
     marginTop: -40, 
     backgroundColor: Colors.background, 
